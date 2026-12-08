@@ -25,7 +25,7 @@ export const listInquiries = defineTool({
 export const getInquiry = defineTool({
   name: 'get_inquiry',
   title: 'Get inquiry',
-  description: `One inquiry in full: contact details, products and quantities, message, source page, UTM and the notes of the sales team. ${PRIVACY}`,
+  description: `One inquiry in full: contact details, products and quantities, message, source page, UTM, country typed in the form (country) versus country from the IP address (visitorCountry), the pages the visitor viewed with time spent (journey, null when the visitor did not consent) and the notes of the sales team. ${PRIVACY}`,
   requires: ['inquiries.read'],
   capability: 'inquiries',
   input: { id: z.string().describe('Inquiry id.') },

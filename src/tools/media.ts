@@ -52,7 +52,7 @@ export const uploadMedia = defineTool({
   name: 'upload_media',
   title: 'Upload a local file',
   description:
-    "Upload one image or PDF from this computer (product photos, certificates, datasheets) to the site's media library and get its media id for products, pages and settings. Images up to 10 MB (GIF 5 MB), PDF up to 25 MB. Always give alt text for images.",
+    "Upload one image or PDF from this computer (product photos, certificates, datasheets) to the site's media library and get its media id for products, pages and settings. Images up to 10 MB (GIF 5 MB), PDF up to 25 MB. Always give alt text for images. Videos cannot be uploaded with this tool: the client uploads MP4 or WebM videos in the dashboard under Media (default limit 100 MB), and you then use the media id (list_media with type \"video\").",
   requires: ['media.write'],
   capability: 'media',
   input: { path: z.string().describe('Absolute path of the file, e.g. "C:\\\\Users\\\\me\\\\Pictures\\\\valve.jpg" or "/Users/me/valve.jpg".'), alt: altArg },
@@ -89,7 +89,7 @@ export const listMedia = defineTool({
   capability: 'media',
   input: {
     q: z.string().optional().describe('Search file name or alt text.'),
-    type: z.enum(['image', 'pdf']).optional(),
+    type: z.enum(['image', 'pdf', 'video']).optional().describe('"video" lists MP4 and WebM videos uploaded in the dashboard (a site that predates video upload ignores it).'),
     missingAlt: z.boolean().optional().describe('Only images that lack alt text in at least one enabled language.'),
     ...pageArgs,
   },
